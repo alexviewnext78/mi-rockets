@@ -1,0 +1,10 @@
+{
+    "chat.mcp.serverSampling": {
+        "mi-rockets/.vscode/mcp.json: github": {
+            "allowedModels": [
+                "copilot/auto",
+                "agent-host-copilotcli:auto"
+            ]
+        }
+    }
+}

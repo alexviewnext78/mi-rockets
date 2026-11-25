@@ -1,5 +1,9 @@
 # Agent instructions
 
+## Repository
+
+- GitHub: https://github.com/alexviewnext78/mi-rockets
+
 ## Project overview
 
 This repository is a small Java demo for the AstroBookings rocket domain. It currently implements rocket data and lifecycle operations through domain, service, and repository classes. Do not assume the wider booking API, launch management, customers, or payment flows are implemented.
