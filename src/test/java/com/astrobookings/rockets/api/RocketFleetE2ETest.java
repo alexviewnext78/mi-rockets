@@ -167,6 +167,10 @@ class RocketFleetE2ETest {
         return request;
     }
 
+    private ResponseEntity<JsonNode> createRocket(Map<String, Object> request) {
+        return restTemplate.postForEntity(baseUrl, request, JsonNode.class);
+    }
+
     private void deleteAllRockets() {
         ResponseEntity<JsonNode> response = restTemplate.getForEntity(baseUrl, JsonNode.class);
         if (!response.getStatusCode().is2xxSuccessful()
