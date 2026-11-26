@@ -1,6 +1,7 @@
 package com.astrobookings.rockets.services;
 
 import com.astrobookings.rockets.domain.Rocket;
+import com.astrobookings.rockets.domain.RocketNotFoundException;
 import com.astrobookings.rockets.domain.RocketStatus;
 import com.astrobookings.rockets.domain.RocketValidationException;
 import com.astrobookings.rockets.repositories.RocketRepository;
@@ -33,7 +34,7 @@ public class RocketService {
     public Rocket getRocketById(String id) {
         String normalizedId = normalizeRequiredText(id, "Rocket id");
         return repository.findById(normalizedId)
-                .orElseThrow(() -> new RocketValidationException("Rocket not found: " + normalizedId));
+                .orElseThrow(() -> new RocketNotFoundException("Rocket not found: " + normalizedId));
     }
 
     public List<Rocket> getAllRockets() {
@@ -68,7 +69,7 @@ public class RocketService {
         Rocket validatedRocket = validateRocket(updatedRocket);
 
         Rocket existingRocket = repository.findById(normalizedId)
-                .orElseThrow(() -> new RocketValidationException("Rocket not found: " + normalizedId));
+                .orElseThrow(() -> new RocketNotFoundException("Rocket not found: " + normalizedId));
 
         if (!Objects.equals(existingRocket.id(), validatedRocket.id())) {
             throw new RocketValidationException("Rocket id is immutable and cannot be changed");
@@ -82,9 +83,10 @@ public class RocketService {
         Rocket mergedRocket = new Rocket(
                 normalizedId,
                 validatedRocket.name(),
-                validatedRocket.model(),
+                validatedRocket.serialNumber(),
+                validatedRocket.capacity(),
+                validatedRocket.range(),
                 validatedRocket.status(),
-                validatedRocket.payloadKg(),
                 validatedRocket.assignedToLaunch());
 
         return repository.save(mergedRocket);
@@ -94,11 +96,7 @@ public class RocketService {
         String normalizedId = normalizeRequiredText(id, "Rocket id");
 
         Rocket rocket = repository.findById(normalizedId)
-                .orElseThrow(() -> new RocketValidationException("Rocket not found: " + normalizedId));
-
-        if (rocket.assignedToLaunch()) {
-            throw new RocketValidationException("Rocket is assigned to an active launch and cannot be deleted: " + normalizedId);
-        }
+                .orElseThrow(() -> new RocketNotFoundException("Rocket not found: " + normalizedId));
 
         repository.deleteById(normalizedId);
     }
@@ -116,9 +114,10 @@ public class RocketService {
         return new Rocket(
                 rocket.id(),
                 rocket.name(),
-                rocket.model(),
+                rocket.serialNumber(),
+                rocket.capacity(),
+                rocket.range(),
                 rocket.status(),
-                rocket.payloadKg(),
                 rocket.assignedToLaunch());
     }
 

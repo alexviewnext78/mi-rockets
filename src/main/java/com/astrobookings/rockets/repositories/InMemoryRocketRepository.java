@@ -22,9 +22,10 @@ public class InMemoryRocketRepository implements RocketRepository {
         Rocket normalizedRocket = new Rocket(
                 normalizedId,
                 rocket.name(),
-                rocket.model(),
+                rocket.serialNumber(),
+                rocket.capacity(),
+                rocket.range(),
                 rocket.status(),
-                rocket.payloadKg(),
                 rocket.assignedToLaunch());
 
         rocketsById.entrySet().removeIf(entry -> entry.getKey().equalsIgnoreCase(normalizedId));

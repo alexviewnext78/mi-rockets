@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; margin: 2rem; color: #172033; }
+main { max-width: 960px; margin: auto; }
+form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+label { display: flex; flex-direction: column; gap: .35rem; }
+input, select, button { padding: .6rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid #ddd; padding: .75rem; text-align: left; }
+#toast { position: fixed; right: 1rem; bottom: 1rem; padding: .75rem 1rem; background: #172033; color: white; display: none; }
+@media (max-width: 700px) { form { grid-template-columns: 1fr; } table { display: block; overflow-x: auto; } }
