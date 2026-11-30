@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.astrobookings.rockets.api.RocketFleetE2ETest
 -------------------------------------------------------------------------------
-Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.24 s -- in com.astrobookings.rockets.api.RocketFleetE2ETest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.03 s -- in com.astrobookings.rockets.api.RocketFleetE2ETest
